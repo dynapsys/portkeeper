@@ -1,0 +1,29 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:108fcbb8d01dc95a7b17a15b7041ccb89bbcc666ef3cc3fc879ac851a0190bcc",
+      "effects": [
+        "read"
+      ],
+      "id": "127.0.0.1:9000",
+      "name": "127.0.0.1:9000",
+      "source_id": "PORT_BINDINGS",
+      "source_kind": "soa-service",
+      "source_path": "examples/.port_registry.json",
+      "tags": [
+        "source:portkeeper-example"
+      ],
+      "uri": "soa-service://127.0.0.1:9000"
+    }
+  ],
+  "entry_count": 1,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "PORT_BINDINGS_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "examples/port-registry.registry.policy",
+  "spec_sha256": "sha256:5a3165b2e34f3734f88ba29b0d4a751cb1f55eabb9edd0218cddfc96bf76d5d4",
+  "target_schema": "wellmanifest.scope/service-catalog/v1",
+  "ttl": null
+}
