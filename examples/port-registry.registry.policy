@@ -1,0 +1,36 @@
+DOCUMENT PORTKEEPER_EXAMPLE_REGISTRY
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 compilation for dynapsys/portkeeper examples/.port_registry.json"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE PORT_BINDINGS
+  KIND = "soa-service"
+  ADAPTER = "json-entries@v1"
+  COLLECTION_KEY = "."
+  ROOTS = ["examples/.port_registry.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION PORT_BINDINGS_V1
+  SCHEMA = "wellmanifest.scope/service-catalog/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "examples/generated/port-registry.projection.json"
+  HASHES = ["artifactSha256", "semanticSha256"]
+  SORT_BY = ["id"]
+END
+
+RULE PORT-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE TARGET = PORT_BINDINGS_V1
+DO RECORD REASON = "SECRET_OR_SYMLINK_FORBIDDEN"
+
+RULE PORT-INC-001 TYPE REQUIRED
+WHEN ENTRY.HAS_SECRET_LITERAL = FALSE AND ENTRY.IS_SYMLINK = FALSE AND ENTRY.ID != ""
+DO INCLUDE TARGET = PORT_BINDINGS_V1 TAG = "source:portkeeper-example"
+
+ASSERT UNIQUE(PORT_BINDINGS_V1, "id")
+ASSERT COUNT(PORT_BINDINGS_V1) >= 1
+ASSERT ALL_HAVE(PORT_BINDINGS_V1, ["source_id", "content_sha256", "id", "uri"])

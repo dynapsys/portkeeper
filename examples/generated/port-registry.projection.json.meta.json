@@ -1,0 +1,16 @@
+{
+  "artifactSha256": "sha256:b4ec466a86504f803adecd53a91494c4a4f4ac924ea281d9b1daa0a4bc6daa31",
+  "entryCount": 1,
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "PORT_BINDINGS_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:316f3ee7414356c62d1f519fa85e5022af97733b949804df17e60a3785cc7717",
+  "source": "examples/port-registry.registry.policy",
+  "specSha256": "sha256:5a3165b2e34f3734f88ba29b0d4a751cb1f55eabb9edd0218cddfc96bf76d5d4",
+  "target": "examples/generated/port-registry.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.scope/service-catalog/v1"
+}
